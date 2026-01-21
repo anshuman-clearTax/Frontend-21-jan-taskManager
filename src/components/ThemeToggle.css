@@ -1,0 +1,331 @@
+/* Theme Toggle - Oil Painting Style */
+.theme-toggle {
+    position: relative;
+    width: 80px;
+    height: 40px;
+    border-radius: 25px;
+    background: linear-gradient(180deg,
+            #87CEEB 0%,
+            #E0F4FF 40%,
+            #FFF8E7 80%,
+            #FFE4B5 100%);
+    border: 3px solid rgba(139, 90, 43, 0.4);
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 4px 15px rgba(139, 90, 43, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 6px 20px rgba(139, 90, 43, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.98);
+}
+
+/* Dark mode background */
+.theme-toggle--dark {
+    background: linear-gradient(180deg,
+            #0D1B2A 0%,
+            #1B263B 40%,
+            #2D3A4A 80%,
+            #415A77 100%);
+    border-color: rgba(100, 149, 237, 0.4);
+    box-shadow:
+        0 4px 15px rgba(65, 90, 119, 0.5),
+        inset 0 2px 4px rgba(100, 149, 237, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Track */
+.theme-toggle__track {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Stars */
+.theme-toggle__stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease 0.2s;
+}
+
+.theme-toggle--dark .theme-toggle__stars {
+    opacity: 1;
+}
+
+.star {
+    position: absolute;
+    color: #FFD700;
+    font-size: 8px;
+    animation: twinkle 1.5s ease-in-out infinite;
+}
+
+.star--1 {
+    top: 8px;
+    left: 10px;
+    animation-delay: 0s;
+}
+
+.star--2 {
+    top: 18px;
+    left: 20px;
+    animation-delay: 0.5s;
+    font-size: 6px;
+}
+
+.star--3 {
+    top: 6px;
+    left: 30px;
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Clouds */
+.theme-toggle__clouds {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.theme-toggle--dark .theme-toggle__clouds {
+    opacity: 0;
+}
+
+.cloud {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+.cloud--1 {
+    top: 2px;
+    left: 8px;
+    animation-delay: 0s;
+}
+
+.cloud--2 {
+    top: 14px;
+    left: 22px;
+    font-size: 12px;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+}
+
+/* Orb (contains sun/moon) */
+.theme-toggle__orb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,
+            #FFD700 0%,
+            #FFA500 50%,
+            #FF8C00 100%);
+    box-shadow:
+        0 3px 10px rgba(255, 140, 0, 0.6),
+        inset 0 -3px 6px rgba(255, 69, 0, 0.4),
+        inset 0 3px 6px rgba(255, 255, 200, 0.6);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.theme-toggle--dark .theme-toggle__orb {
+    left: calc(100% - 32px);
+    background: linear-gradient(145deg,
+            #F5F5DC 0%,
+            #FFFACD 50%,
+            #E6E6FA 100%);
+    box-shadow:
+        0 3px 15px rgba(230, 230, 250, 0.8),
+        0 0 20px rgba(100, 149, 237, 0.4),
+        inset 0 -3px 6px rgba(176, 196, 222, 0.6),
+        inset 0 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Sun */
+.theme-toggle__sun {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transform: rotate(0deg);
+    transition: all 0.5s ease;
+}
+
+.theme-toggle--dark .theme-toggle__sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+.sun-face {
+    font-size: 18px;
+    filter: drop-shadow(0 0 2px rgba(255, 200, 0, 0.8));
+}
+
+.sun-rays {
+    position: absolute;
+    inset: -4px;
+    animation: spin-slow 10s linear infinite;
+}
+
+.sun-rays span {
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    background: linear-gradient(to top, transparent, #FFD700);
+    top: 0;
+    left: 50%;
+    transform-origin: 50% 200%;
+    border-radius: 1px;
+}
+
+.sun-rays span:nth-child(1) {
+    transform: translateX(-50%) rotate(0deg);
+}
+
+.sun-rays span:nth-child(2) {
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.sun-rays span:nth-child(3) {
+    transform: translateX(-50%) rotate(90deg);
+}
+
+.sun-rays span:nth-child(4) {
+    transform: translateX(-50%) rotate(135deg);
+}
+
+.sun-rays span:nth-child(5) {
+    transform: translateX(-50%) rotate(180deg);
+}
+
+.sun-rays span:nth-child(6) {
+    transform: translateX(-50%) rotate(225deg);
+}
+
+.sun-rays span:nth-child(7) {
+    transform: translateX(-50%) rotate(270deg);
+}
+
+.sun-rays span:nth-child(8) {
+    transform: translateX(-50%) rotate(315deg);
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Moon */
+.theme-toggle__moon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+    transition: all 0.5s ease;
+}
+
+.theme-toggle--dark .theme-toggle__moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.moon-face {
+    font-size: 16px;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 200, 0.8));
+}
+
+.moon-craters span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(176, 196, 222, 0.4);
+}
+
+.moon-craters span:nth-child(1) {
+    width: 4px;
+    height: 4px;
+    top: 8px;
+    left: 6px;
+}
+
+.moon-craters span:nth-child(2) {
+    width: 3px;
+    height: 3px;
+    top: 14px;
+    left: 16px;
+}
+
+.moon-craters span:nth-child(3) {
+    width: 2px;
+    height: 2px;
+    top: 20px;
+    left: 10px;
+}
+
+/* Canvas texture overlay */
+.theme-toggle__texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+/* Focus styles for accessibility */
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: 3px;
+}

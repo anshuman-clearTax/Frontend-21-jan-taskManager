@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Oil Painting Color Palette */
+  --color-cream: #faf6f0;
+  --color-ivory: #f5f0e6;
+  --color-ochre: #c9a227;
+  --color-ochre-light: #e6c85c;
+  --color-sienna: #a0522d;
+  --color-sienna-dark: #7a3f23;
+  --color-umber: #635147;
+  --color-umber-dark: #4a3b34;
+  --color-teal: #2d6a6a;
+  --color-teal-deep: #1e4d4d;
+  --color-forest: #3d5a45;
+  --color-wine: #722f37;
+
+  /* Neutral tones */
+  --color-charcoal: #2c2c2c;
+  --color-warm-gray: #6b6259;
+  --color-soft-shadow: rgba(99, 81, 71, 0.15);
+  --color-deep-shadow: rgba(44, 44, 44, 0.25);
+
+  /* Status colors */
+  --color-success: #4a7c59;
+  --color-pending: #c97b2c;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Borders */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* Dark Theme - Oil Painting Night Palette */
+[data-theme="dark"] {
+  --color-cream: #1a1a2e;
+  --color-ivory: #16213e;
+  --color-ochre: #d4a24c;
+  --color-ochre-light: #e8c171;
+  --color-sienna: #c06c3d;
+  --color-sienna-dark: #9a5530;
+  --color-umber: #8b7355;
+  --color-umber-dark: #d4c5b5;
+  --color-teal: #4ecdc4;
+  --color-teal-deep: #3db8b0;
+  --color-forest: #5a8a65;
+  --color-wine: #a94452;
+
+  /* Neutral tones - inverted */
+  --color-charcoal: #e8e4df;
+  --color-warm-gray: #9a9089;
+  --color-soft-shadow: rgba(0, 0, 0, 0.3);
+  --color-deep-shadow: rgba(0, 0, 0, 0.5);
+
+  /* Status colors */
+  --color-success: #5cb270;
+  --color-pending: #e09c4a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  min-height: 100vh;
+
+  /* Subtle canvas texture */
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(45, 106, 106, 0.03) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-umber-dark);
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* Links */
+a {
+  color: var(--color-teal);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-teal-deep);
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-normal);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-gray);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-umber);
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg,
+      var(--color-ivory) 25%,
+      var(--color-cream) 50%,
+      var(--color-ivory) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}

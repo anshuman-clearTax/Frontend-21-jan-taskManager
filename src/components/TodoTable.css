@@ -1,0 +1,293 @@
+.todo-table-container {
+    background: linear-gradient(145deg, var(--color-ivory) 0%, var(--color-cream) 100%);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        0 8px 40px var(--color-soft-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    margin-top: var(--space-xl);
+}
+
+.todo-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.todo-table thead {
+    background: linear-gradient(135deg, var(--color-umber-dark) 0%, var(--color-umber) 100%);
+}
+
+.todo-table th {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    text-align: left;
+    padding: var(--space-lg) var(--space-md);
+    letter-spacing: 0.03em;
+    border-bottom: 3px solid var(--color-ochre);
+}
+
+.todo-table__th--id {
+    width: 80px;
+}
+
+.todo-table__th--todo {
+    width: auto;
+}
+
+.todo-table .todo-table__th--status {
+    width: 120px;
+    text-align: center;
+}
+
+.todo-table .todo-table__th--user {
+    width: 120px;
+    text-align: center;
+}
+
+.todo-table__th--action {
+    width: 80px;
+    text-align: center;
+}
+
+/* Rows */
+.todo-table__row {
+    transition: background var(--transition-fast);
+    animation: fadeIn 0.3s ease forwards;
+    opacity: 0;
+}
+
+.todo-table__row:nth-child(even) {
+    background: rgba(250, 246, 240, 0.5);
+}
+
+.todo-table__row:hover {
+    background: rgba(201, 162, 39, 0.08);
+}
+
+/* Cells */
+.todo-table td {
+    padding: var(--space-md);
+    border-bottom: 1px solid rgba(99, 81, 71, 0.1);
+    vertical-align: middle;
+}
+
+.todo-table__cell--status,
+.todo-table__cell--user,
+.todo-table__cell--action {
+    text-align: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Cell content styling */
+.todo-id {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-teal-deep);
+    font-size: 0.95rem;
+}
+
+.todo-text {
+    color: var(--color-charcoal);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    display: block;
+    max-width: 400px;
+}
+
+.user-id {
+    font-size: 0.85rem;
+    color: var(--color-warm-gray);
+}
+
+/* User Link Button */
+.user-link {
+    font-size: 0.85rem;
+    color: var(--color-teal);
+    background: transparent;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.user-link:hover {
+    background: rgba(45, 106, 106, 0.1);
+    color: var(--color-teal-deep);
+    transform: scale(1.05);
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.status-badge__icon {
+    font-size: 0.9rem;
+}
+
+.status-badge--completed {
+    background: linear-gradient(135deg, rgba(74, 124, 89, 0.15) 0%, rgba(61, 90, 69, 0.15) 100%);
+    color: var(--color-success);
+    border: 1px solid rgba(74, 124, 89, 0.3);
+}
+
+.status-badge--pending {
+    background: linear-gradient(135deg, rgba(201, 123, 44, 0.15) 0%, rgba(160, 82, 45, 0.15) 100%);
+    color: var(--color-pending);
+    border: 1px solid rgba(201, 123, 44, 0.3);
+}
+
+/* View Button */
+.view-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-deep) 100%);
+    color: var(--color-cream);
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(45, 106, 106, 0.3);
+}
+
+.view-btn:hover {
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(45, 106, 106, 0.4);
+}
+
+/* Skeleton Loading */
+.todo-table-skeleton {
+    padding: var(--space-lg);
+}
+
+.skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid rgba(99, 81, 71, 0.1);
+}
+
+.skeleton-row:last-child {
+    border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .todo-table th,
+    .todo-table td {
+        padding: var(--space-sm) var(--space-xs);
+        font-size: 0.85rem;
+    }
+
+    .todo-text {
+        max-width: 150px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .todo-table__th--user,
+    .todo-table__cell--user {
+        display: none;
+    }
+
+    .status-badge {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.7rem;
+    }
+}
+
+/* Virtualized Table Styles */
+.todo-table__header-virtual {
+    display: flex;
+    background: linear-gradient(135deg, var(--color-umber-dark) 0%, var(--color-umber) 100%);
+    padding: var(--space-lg) var(--space-md);
+    border-bottom: 3px solid var(--color-ochre);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    letter-spacing: 0.03em;
+}
+
+.todo-table__header-virtual .todo-table__th--id {
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.todo-table__header-virtual .todo-table__th--todo {
+    flex: 1;
+}
+
+.todo-table__header-virtual .todo-table__th--status {
+    width: 120px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.todo-table__header-virtual .todo-table__th--user {
+    width: 120px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.todo-table__header-virtual .todo-table__th--action {
+    width: 80px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.todo-table__row-virtual {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-md);
+    border-bottom: 1px solid rgba(99, 81, 71, 0.1);
+    transition: background var(--transition-fast);
+}
+
+.todo-table__row-virtual:hover {
+    background: rgba(201, 162, 39, 0.08);
+}
+
+.todo-table__row-virtual .todo-table__cell--id {
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.todo-table__row-virtual .todo-table__cell--todo {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-table__row-virtual .todo-table__cell--status {
+    width: 120px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.todo-table__row-virtual .todo-table__cell--user {
+    width: 120px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.todo-table__row-virtual .todo-table__cell--action {
+    width: 80px;
+    flex-shrink: 0;
+    text-align: center;
+}
